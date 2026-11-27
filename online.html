@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="神经病的I wanna页面，收录了我制作的I wanna游戏作品。">
+    <title>神经病的i wanna页面</title>
+    <link rel="icon" type="image/jpg" href="pic/icon1.jpg">
+    <style>
+        @font-face {
+            font-family: "FZB12_12";
+            src: local("FZXS12"),url('font/FZB12_12.ttf');
+        }
+        * {
+            margin: 0;
+            transition: all 0.2s;
+            scroll-behavior: smooth;
+        }
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background-color: rgba(255, 174, 0, 1);
+            z-index: 15;
+
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            align-content: center;
+            column-gap: 4vw;
+            row-gap: 0;
+            padding: 0 2vw;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        .bg1 {
+            position: relative;
+            top: 70px;
+            margin-left: 0px;
+            width: 100%;
+            height: 128px;
+            background-image: url('pic/grass1.png');
+            background-size: auto 128px;
+        }
+        .bg1 h1 {
+            position: relative;
+            font-family: "FZB12_12", sans-serif;
+            text-align: center;
+            color: rgb(255, 174, 0);
+            font-size: 8vw;
+            font-size: clamp(24px, 8vw, 64px);
+            padding-top: 36px;
+            z-index: 10;
+            user-select: none;
+            line-height: clamp(24px, 8.5vw, 64px);
+            text-shadow:
+                -1px -1px 0 black,
+                 1px -1px 0 black,
+                -1px  1px 0 black,
+                 1px  1px 0 black,
+                -1px  0    0 black,
+                 1px  0    0 black,
+                 0   -1px  0 black,
+                 0    1px  0 black;
+        }
+        .bg2 {
+            position: relative;
+            margin-top: 70px;
+            margin-left: 0px;
+            padding-top: 1px;
+            width: 100%;
+            min-height: 100vh;
+            padding-bottom: 3vh;
+            background-image: url('pic/soil1.png');
+            background-size: auto 128px;
+            z-index: 1;
+        }
+        .guide {
+            position: fixed;
+            top: 55%;
+            left: 50%;
+            width: 50vw;
+            height: auto;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 10px;
+            background-color: rgba(180, 180, 180, 0.5);
+            border-radius: 1.3vw;
+            z-index: 10;
+        }
+        .guide a {
+            font-family: "FZB12_12", sans-serif;
+            font-size: 1.5vw;
+            font-size: clamp(6px, 1.5vw, 24px);
+            color: white;
+            cursor: pointer;
+            user-select: none;
+            text-decoration: none;
+            text-shadow:
+                -1px -1px 0 black,
+                 1px -1px 0 black,
+                -1px  1px 0 black,
+                 1px  1px 0 black,
+                -1px  0    0 black,
+                 1px  0    0 black,
+                 0   -1px  0 black,
+                 0    1px  0 black;
+        }
+        .guide p {
+            font-family: "FZB12_12", sans-serif;
+            font-size: 1.5vw;
+            font-size: clamp(6px, 1.8vw, 24px);
+            color: rgb(255, 55, 55);
+            line-height: 1.3;
+            cursor: pointer;
+            user-select: none;
+            text-decoration: none;
+            text-shadow:
+                -1px -1px 0 black,
+                 1px -1px 0 black,
+                -1px  1px 0 black,
+                 1px  1px 0 black,
+                -1px  0    0 black,
+                 1px  0    0 black,
+                 0   -1px  0 black,
+                 0    1px  0 black;
+        }
+        .guide a:hover {
+            text-decoration: underline;
+        }
+        .navbar a {
+            font-family: "FZB12_12", sans-serif;
+            font-size: clamp(6px, 2vw, 24px);
+            color: white;
+            line-height: 1.6;
+            text-decoration: none;
+            user-select: none;
+            white-space: nowrap;
+            text-shadow:
+                -1px -1px 0 black,
+                 1px -1px 0 black,
+                -1px  1px 0 black,
+                 1px  1px 0 black,
+                -1px  0    0 black,
+                 1px  0    0 black,
+                 0   -1px  0 black,
+                 0    1px  0 black;
+            margin-left: 0;
+            padding: 0.1em 0;
+        }
+        .navbar a:hover {
+            color: rgb(255, 236, 68);
+        }
+        html {
+            scroll-padding-top: 120px;
+        }
+
+        /* ================= 游戏弹层 ================= */
+        .game-layer {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 20;
+            display: none;
+            padding: 10px;
+            box-sizing: border-box;
+            overflow: auto;
+            scrollbar-width: none;      /* Firefox */
+            -ms-overflow-style: none;   /* IE / 旧 Edge */
+        }
+        .game-layer::-webkit-scrollbar {
+            display: none;              /* Chrome / Safari / 新 Edge */
+        }
+        .game-layer.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .game-frame-wrap {
+            flex-shrink: 0;
+            margin: auto;
+            width: 800px;
+            height: 608px;
+            background: #fff;
+            overflow: hidden;
+        }
+        .game-frame-wrap iframe {
+            display: block;
+            width: 800px;
+            height: 608px;
+            border: 0;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        /* 左上角“选择其它游戏”按钮 */
+        .back-btn {
+            position: fixed;
+            top: 80px;
+            left: 2vw;
+            z-index: 25;
+            display: none;
+            font-family: "FZB12_12", sans-serif;
+            font-size: clamp(6px, 2vw, 24px);
+            color: white;
+            line-height: 1.6;
+            text-decoration: none;
+            user-select: none;
+            white-space: nowrap;
+            text-shadow:
+                -1px -1px 0 black,
+                 1px -1px 0 black,
+                -1px  1px 0 black,
+                 1px  1px 0 black,
+                -1px  0    0 black,
+                 1px  0    0 black,
+                 0   -1px  0 black,
+                 0    1px  0 black;
+            padding: 0.1em 0;
+            margin-left: 0;
+        }
+        .back-btn.active {
+            display: inline-block;
+        }
+        .back-btn:hover {
+            color: rgb(255, 236, 68);
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="https://space.bilibili.com/2057674288" target="_blank">BILIBILI</a>
+        <a href="https://space.bilibili.com/2057674288" target="_blank">还是BILIBILI</a>
+        <a href="https://qm.qq.com/q/Ba3qNsTvcQ" target="_blank">加入国产三汉字天团q群</a>
+        <a href="tencent://ntqq-open?subCmd=profile&action=openMiniBuddyProfile&actionParams=%7B%22uin%22%3A%223801929359%22%2C%22sourceType%22%3A%22QrCodeShareBuddyLink%22%7D">QQ(需安装QQ)</a>
+        <a href="javascript:void(0)" onclick="alert('想啥呢')" >禁漫天堂</a>
+        <a href="javascript:void(0)" onclick="alert('神奇的是，你已经在那里了')" >在线玩我的作品</a>
+    </div>
+
+    <div class="bg1">
+        <h1>神经病的I Wanna在线玩页面</h1>
+    </div>
+
+    <div class="bg2">
+        <!-- 这里只保留背景，卡片和播放器已移除 -->
+    </div>
+
+    <!-- 注意：这里为每个游戏加上了 data-url 属性，请替换为您真实的游戏地址 -->
+    <div class="guide">
+        <p>注：未找到文件就是游戏没有上传，游戏在html5平台上的兼容性均未测试</p>
+        <a href="javascript:void(0)" data-url="/online/iwatt/index.html">I wanna avoid the traps</a>
+        <a href="javascript:void(0)" data-url="/online/zxlwan/index.html">赵小六我爱你 ✓</a>
+        <a href="javascript:void(0)" data-url="/online/iwzkidkp/index.html">I Wanna之Kid 快跑</a>
+        <a href="javascript:void(0)" data-url="/online/67/index.html">六十七</a>
+        <a href="javascript:void(0)" data-url="/online/zxf/index.html">张雪峰</a>
+        <a href="javascript:void(0)" data-url="/online/grf/index.html">国人飞</a>
+        <a href="javascript:void(0)" data-url="/online/cmdztily/index.html">Cmdzt,I love you</a>
+        <a href="javascript:void(0)" data-url="/online/yxbily/index.html">颜小白,I love you</a>
+        <a href="javascript:void(0)" data-url="/online/lgyx/index.html">炉管一下</a>
+        <a href="javascript:void(0)" data-url="/online/mnsj/index.html">迷你世界</a>
+        <a href="javascript:void(0)" data-url="/online/r_b/index.html">润__杯</a>
+    </div>
+
+    <!-- 游戏弹层 -->
+    <div class="game-layer" id="gameLayer">
+        <div class="game-frame-wrap">
+            <iframe id="gameFrame" src="about:blank" title="游戏" allowfullscreen scrolling="no"></iframe>
+        </div>
+    </div>
+
+    <!-- 返回按钮 -->
+    <a href="javascript:void(0)" class="back-btn" id="backBtn">选择其它游戏</a>
+
+    <script>
+    (function () {
+        var layer   = document.getElementById('gameLayer');
+        var frame   = document.getElementById('gameFrame');
+        var backBtn = document.getElementById('backBtn');
+        var guide   = document.querySelector('.guide');
+
+        // 打开游戏（接收具体 URL 参数）
+        function openGame(url) {
+            frame.src = url;
+            layer.classList.add('active');
+            guide.style.display = 'none';
+            backBtn.classList.add('active');
+        }
+
+        // 还原初始状态
+        function closeGame() {
+            layer.classList.remove('active');
+            frame.src = 'about:blank'; // 清空 iframe，停止游戏音效
+            guide.style.display = '';
+            backBtn.classList.remove('active');
+        }
+
+        // 给 guide 里每个 a 绑定点击事件
+        var links = document.querySelectorAll('.guide a');
+        for (var i = 0; i < links.length; i++) {
+            links[i].addEventListener('click', function (e) {
+                e.preventDefault();
+                // 获取当前点击的 a 标签上的 data-url 属性
+                var url = this.getAttribute('data-url');
+                if (url) {
+                    openGame(url);
+                } else {
+                    alert('该游戏暂未配置地址！');
+                }
+            });
+        }
+
+        // 返回按钮点击
+        backBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            closeGame();
+        });
+
+        // 按 Esc 返回
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && layer.classList.contains('active')) {
+                closeGame();
+            }
+        });
+    })();
+    </script>
+</body>
+</html>
